@@ -186,6 +186,40 @@ textarea.input{min-height:110px;padding:12px 16px;resize:vertical}
 .mini b{font:800 1.1rem/1 var(--f-display);text-transform:uppercase;color:var(--gold-hi)}
 .mini span{color:#d9cdb9;font-size:.88rem}
 @media (max-width:960px){.mini{grid-template-columns:1fr 1fr}}
+.scats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.scat{all:unset;cursor:pointer;box-sizing:border-box;display:grid;gap:6px;padding:16px;border-radius:16px;border:1px solid var(--glass-line);background-color:var(--glass-bg);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);transition:all .25s var(--ease)}
+.scat:hover{border-color:rgba(240,181,82,.5);transform:translateY(-3px)}
+.scat svg{width:44px;height:44px;margin-bottom:4px}
+.scat b{font:800 1.3rem/1 var(--f-display);text-transform:uppercase}
+.scat small{color:var(--ash);font-size:.85rem}
+.scat[aria-selected="true"]{border-color:var(--gold-hi);background:rgba(240,181,82,.12);box-shadow:0 0 30px -10px rgba(240,181,82,.5)}
+.scat:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.suplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{position:sticky;top:90px;aspect-ratio:1/1;max-height:560px;width:100%;border-radius:22px;overflow:hidden;background-image:radial-gradient(60% 50% at 50% 62%,rgba(255,90,31,.2),transparent 70%)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.stage-note{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 .74rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ash);pointer-events:none}
+.stage-off{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:24px;color:var(--ash)}
+.stage.nogl .stage-off{display:grid}.stage.nogl canvas,.stage.nogl .stage-note{display:none}
+.pl-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.pl-head h3{font-size:1.8rem}
+.plist{display:grid;gap:10px}
+.pitem{all:unset;cursor:pointer;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--glass-line);background-color:var(--glass-bg);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);transition:all .2s}
+.pitem:hover{border-color:rgba(240,181,82,.5)}
+.pitem[aria-selected="true"]{border-color:var(--gold-hi);background:rgba(240,181,82,.1)}
+.pitem:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.pitem .br{font:700 .72rem/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi)}
+.pitem .nm{font:800 1.25rem/1.05 var(--f-display);text-transform:uppercase;grid-column:1}
+.pitem .sz{color:var(--ash);font-size:.85rem}
+.pitem .pp{grid-column:2;grid-row:1/4;text-align:right;display:grid;gap:3px;justify-items:end}
+.pitem .pp b{font:700 1.35rem/1 var(--f-label);font-variant-numeric:tabular-nums}
+.pitem .pp s{color:var(--ash);font:500 .85rem/1 var(--f-label)}
+.pitem .pp em{font:600 .72rem/1.2 var(--f-label);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:#ff9a6a}
+.pitem .pp small{color:var(--ash);font-size:.74rem}
+.pitem .src{grid-column:1/-1;font:600 .74rem/1 var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ash);margin-top:6px;padding-top:8px;border-top:1px solid var(--glass-line);display:none}
+.pitem[aria-selected="true"] .src{display:block}
+.pitem .src a{color:var(--gold-hi)}
+@media (max-width:960px){.scats{grid-template-columns:1fr 1fr}.suplay{grid-template-columns:1fr}.stage{position:relative;top:0;max-height:420px}}
 /* diálogo */
 dialog.qv{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid rgba(240,181,82,.35);border-radius:22px;color:var(--bone);background:radial-gradient(60% 40% at 80% 0%,rgba(200,134,42,.22),transparent 70%),#0f0b09;overflow:auto}
 dialog.qv::backdrop{background:rgba(5,3,2,.75);backdrop-filter:blur(6px)}
@@ -391,13 +425,20 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
 <!-- SUPLEMENTOS -->
 <section class="sec" id="suplementos">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Suplementos deportivos · Sección comercial</span><h2>Marcas <span class="gothic">grandes</span></h2><p class="lead">Los más vendidos de marcas reconocidas. Esta es la única parte comercial del sitio, está separada de las fichas y no incluye fármacos ni anabólicos.</p></div>
-    <div class="bar">
-      <div class="chips" id="bchips" role="group" aria-label="Filtrar por marca"></div>
-      <span class="count" id="bcount" aria-live="polite"></span>
+    <div class="sec-head"><span class="eyebrow">Suplementos deportivos · Sección comercial</span><h2>Marcas <span class="gothic">grandes</span></h2><p class="lead">Elige una categoría y mira cada producto en 3D. Esta es la única parte comercial del sitio, está separada de las fichas y no incluye fármacos ni anabólicos.</p></div>
+    <div class="scats" id="scats" role="tablist" aria-label="Categorías de suplementos"></div>
+    <div class="suplay">
+      <div class="stage glassb" id="supStage">
+        <canvas id="supCanvas" aria-label="Producto en 3D"></canvas>
+        <p class="stage-note">Arrastra para girar. Ilustración 3D, no es el empaque real.</p>
+        <p class="stage-off">La vista 3D no está disponible en este navegador.</p>
+      </div>
+      <div>
+        <div class="pl-head"><h3 id="plTitle"></h3><span class="count" id="plCount"></span></div>
+        <div class="plist" id="plist" role="listbox" aria-label="Productos de la categoría"></div>
+      </div>
     </div>
-    <div class="grid" id="sgrid"></div>
-    <p class="note">Precios de referencia tomados de la tienda oficial de cada marca el 29 de noviembre de 2026, en la moneda de esa tienda (EUR para Optimum Nutrition, USD para MuscleTech y Evogen). No son precios en México. Muestran el precio de la presentación más económica o, en Evogen, el precio de lista con la oferta del momento. Cada tarjeta tiene un espacio para tus precios en MXN.</p>
+    <p class="note">Precios en pesos mexicanos tomados de GNC México el 29 de noviembre de 2026, con el precio actual y, cuando existe, el precio regular tachado. Corresponden al sabor y la presentación indicados, y pueden variar por sabor y promoción. Optimum Nutrition, MuscleTech y Dymatize se listan por su disponibilidad en esa tienda. Donde dice "por confirmar" no encontré precio en México y se muestra la referencia de la tienda oficial en dólares.</p>
   </div>
 </section>
 
@@ -616,21 +657,34 @@ qv.addEventListener('click',function(e){if(e.target===qv)closeQv()});
 $('#grid').addEventListener('click',function(e){var b=e.target.closest('.pcard');if(b)openFicha(+b.getAttribute('data-i'))});
 
 /* método */
-var PR=[{"b": "Optimum Nutrition", "n": "Gold Standard 100% Whey", "c": "Proteína de suero", "p": 28.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu"}, {"b": "Optimum Nutrition", "n": "Micronised Creatine Powder", "c": "Creatina", "p": 14.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/micronised-creatine-powder"}, {"b": "Optimum Nutrition", "n": "Serious Mass", "c": "Ganador de peso", "p": 30.0, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/serious-mass-weight-gainer-protein-powder-eu"}, {"b": "Optimum Nutrition", "n": "Platinum Hydrowhey", "c": "Proteína hidrolizada", "p": 99.0, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/platinum-hydrowhey-hydrolysed-whey-protein-powder-eu"}, {"b": "Optimum Nutrition", "n": "Gold Standard Pre-Workout", "c": "Pre-entreno", "p": 29.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/gold-standard-pre-workout-powder-eu"}, {"b": "Optimum Nutrition", "n": "Gold Standard 100% Isolate", "c": "Proteína aislada", "p": 29.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/gold-standard-100-isolate-whey-protein-powder-eu"}, {"b": "MuscleTech", "n": "Platinum 100% Creatine", "c": "Creatina", "p": 22.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/platinum-100-creatine"}, {"b": "MuscleTech", "n": "Cell-Tech", "c": "Creatina", "p": 29.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/cell-tech"}, {"b": "MuscleTech", "n": "Nitro-Tech", "c": "Proteína de suero", "p": 26.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/nitro-tech"}, {"b": "MuscleTech", "n": "Clear Muscle", "c": "HMB", "p": 24.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/clear-muscle"}, {"b": "MuscleTech", "n": "EuphoriQ Pre-Workout", "c": "Pre-entreno", "p": 29.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/euphoriq"}, {"b": "Evogen", "n": "Isoject Whey Protein Isolate Powder", "c": "Proteína aislada", "p": 55.21, "cur": "USD", "lp": 64.95, "u": "https://www.evogennutrition.com/products/isoject"}, {"b": "Evogen", "n": "EVP Xtreme N.O. High-Stim Pre-Workout", "c": "Pre-entreno", "p": 37.46, "cur": "USD", "lp": 49.95, "u": "https://www.evogennutrition.com/products/evp-extreme-no"}, {"b": "Evogen", "n": "Amino K.E.M. EAA", "c": "Aminoácidos", "p": 33.71, "cur": "USD", "lp": 44.95, "u": "https://www.evogennutrition.com/products/amino-kem"}, {"b": "Evogen", "n": "EVP-3D Non-Stim Pre-Workout", "c": "Pre-entreno", "p": 32.47, "cur": "USD", "lp": 49.95, "u": "https://www.evogennutrition.com/products/evp-3d"}, {"b": "Evogen", "n": "Creatine Monohydrate", "c": "Creatina", "p": 11.19, "cur": "USD", "lp": 15.99, "u": "https://www.evogennutrition.com/products/creatine-monohydrate"}];
-var SYM={EUR:'€',USD:'US$'};
-function money(v,c){return SYM[c]+' '+v.toFixed(2)}
-var bcur='Todas',BR=['Todas'].concat(PR.map(function(p){return p.b}).filter(function(v,i,a){return a.indexOf(v)===i}));
-function drawSup(){
-  $('#bchips').innerHTML=BR.map(function(b){return '<button type="button" class="chip" aria-pressed="'+(b===bcur)+'" data-b="'+esc(b)+'">'+esc(b)+'</button>'}).join('');
-  var L=PR.filter(function(p){return bcur==='Todas'||p.b===bcur});
-  $('#bcount').textContent=L.length+' productos';
-  $('#sgrid').innerHTML=L.map(function(p){
-    var main=p.lp||p.p,promo=p.lp&&p.lp>p.p?'<s>Oferta del sitio oficial: '+money(p.p,p.cur)+'</s>':'';
-    return '<article class="pcard sup"><span class="cl">'+esc(p.b)+'</span><h3>'+esc(p.n)+'</h3><span class="pills"><span class="pill warn">'+esc(p.c)+'</span></span><div class="pr"><small>Precio oficial '+(p.lp?'de lista':'desde')+'</small><b>'+money(main,p.cur)+'</b>'+promo+'</div><div class="mine">Tu precio (MXN): por definir</div><a class="btn btn-sm btn-ghost" href="'+esc(p.u)+'" target="_blank" rel="noopener">Ver en sitio oficial</a></article>';
-  }).join('');
+var PR=[{"c": "prot", "b": "Optimum Nutrition", "n": "Gold Standard 100% Whey", "z": "5 lb", "p": 1999, "lp": 2099.9, "u": "https://gnc.com.mx/gold-standard-100-whey-proteina-de-suero-de-leche-optimum-nutrition-chocolate-5-libras.html"}, {"c": "prot", "b": "Optimum Nutrition", "n": "Gold Standard 100% Isolate", "z": "2.91 lb", "p": 1665.91, "lp": 1959.9, "u": "https://gnc.com.mx/gold-standard-100-isolate-proteina-aislada-de-suero-de-leche-hidrolizada-optimum-nutrition-vainilla-2-91-libras.html"}, {"c": "prot", "b": "Optimum Nutrition", "n": "Platinum Hydrowhey", "z": "3.5 lb", "p": 1799.92, "lp": 2399.9, "u": "https://gnc.com.mx/hydrowhey-proteina-aislada-de-suero-de-leche-hidrolizada-optimum-nutrition-chocolate-3-5-libras.html"}, {"c": "prot", "b": "Optimum Nutrition", "n": "Serious Mass", "z": "6 lb", "p": 1167.92, "lp": 1459.9, "u": "https://gnc.com.mx/serious-mass-proteina-optimum-nutrition-chocolate-6-libras.html", "sh": "mass"}, {"c": "prot", "b": "MuscleTech", "n": "Nitro-Tech", "z": "4 lb", "p": 1699.9, "lp": null, "u": "https://gnc.com.mx/nitro-tech-mezcla-de-peptidos-y-proteina-aislada-de-suero-de-leche-muscletech-vainilla-4-libras.html"}, {"c": "prot", "b": "Dymatize", "n": "ISO 100", "z": "5 lb", "p": 2799, "lp": 2999.9, "u": "https://gnc.com.mx/iso-100-proteina-aislada-de-suero-de-leche-dymatize-chocolate-5-libras.html"}, {"c": "prot", "b": "Evogen", "n": "Isoject", "z": "", "p": null, "lp": null, "usd": 64.95, "u": "https://www.evogennutrition.com/products/isoject"}, {"c": "crea", "b": "Optimum Nutrition", "n": "Micronised Creatine", "z": "360 g", "p": 591.92, "lp": 739.9, "u": "https://gnc.com.mx/optimum-nutrition-creatina-en-polvo-limonada-de-arandano-azul-360-gr.html"}, {"c": "crea", "b": "MuscleTech", "n": "Creatina Monohidratada", "z": "400 g", "p": 559.92, "lp": 699.9, "u": "https://gnc.com.mx/muscletech-creatina-sin-sabor-400-gr.html"}, {"c": "crea", "b": "Evogen", "n": "Creatine Monohydrate", "z": "", "p": null, "lp": null, "usd": 15.99, "u": "https://www.evogennutrition.com/products/creatine-monohydrate"}, {"c": "pre", "b": "Optimum Nutrition", "n": "Gold Standard Pre-Workout", "z": "300 g", "p": 1099.9, "lp": null, "u": "https://gnc.com.mx/gold-standard-pre-workout-pre-entrenador-optimum-nutrition-ponche-de-frutas-300-gramos.html"}, {"c": "pre", "b": "Optimum Nutrition", "n": "Gold Standard Pre Advanced", "z": "400 g", "p": 887.92, "lp": 1109.9, "u": "https://gnc.com.mx/optimum-nutrition-gold-standard-pre-advanced-moras-400-gr.html"}, {"c": "pre", "b": "Dymatize", "n": "Energyze", "z": "400 g", "p": 959.92, "lp": 1199.9, "u": "https://gnc.com.mx/dymatize-pre-entrenador-energyze-lima-limon-400-gr.html"}, {"c": "pre", "b": "Evogen", "n": "EVP Xtreme N.O.", "z": "", "p": null, "lp": null, "usd": 49.95, "u": "https://www.evogennutrition.com/products/evp-extreme-no"}, {"c": "pre", "b": "MuscleTech", "n": "EuphoriQ Pre-Workout", "z": "", "p": null, "lp": null, "usd": 29.99, "u": "https://www.muscletech.com/products/euphoriq"}, {"c": "amino", "b": "Optimum Nutrition", "n": "Essential Amino Energy", "z": "270 g", "p": 769.9, "lp": null, "u": "https://gnc.com.mx/optimum-nutrition-essential-amino-energy-bcaas-durazno-mango-270-gr.html"}, {"c": "amino", "b": "Optimum Nutrition", "n": "BCAA 5000", "z": "345 g", "p": 799.9, "lp": null, "u": "https://gnc.com.mx/optimum-nutrition-bcaa-5000-sin-sabor-345-gr.html"}, {"c": "amino", "b": "MuscleTech", "n": "Platinum 100% EAA+", "z": "393 g", "p": 655.92, "lp": 819.9, "u": "https://gnc.com.mx/muscletech-platinum-100-eaa-aminoacidos-ponche-de-frutas-393-gr.html"}, {"c": "amino", "b": "Evogen", "n": "Amino K.E.M. EAA", "z": "", "p": null, "lp": null, "usd": 44.95, "u": "https://www.evogennutrition.com/products/amino-kem"}];
+var CATS=[
+ {id:'prot',t:'Proteínas',d:'Suero, aislada y ganadores de peso',sh:{r:1.15,h:1.75},lbl:'PROTEÍNA'},
+ {id:'crea',t:'Creatina',d:'Monohidrato en polvo',sh:{r:.88,h:1.25},lbl:'CREATINA'},
+ {id:'pre',t:'Pre-entrenos',d:'Energía y enfoque',sh:{r:.98,h:1.4},lbl:'PRE-ENTRENO'},
+ {id:'amino',t:'Aminoácidos',d:'BCAA y esenciales',sh:{r:.92,h:1.5},lbl:'AMINOÁCIDOS'}
+];
+var BCOL={'Optimum Nutrition':'#e0242b','MuscleTech':'#f26a21','Evogen':'#2f9be0','Dymatize':'#2d6ee0'};
+var TUB='<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="9" y="6" width="30" height="8" rx="3" stroke="#f0b552" stroke-width="2.2"/><path d="M11 14h26v26a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z" stroke="#c8862a" stroke-width="2.2"/><path d="M16 24h16M16 30h10" stroke="#ff5a1f" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function mxn(v){return '$'+v.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})+' MXN'}
+var scat='prot',sel=0;
+function listOf(){return PR.filter(function(p){return p.c===scat})}
+function drawCats(){
+  $('#scats').innerHTML=CATS.map(function(c){var n=PR.filter(function(p){return p.c===c.id}).length;
+    return '<button type="button" class="scat" role="tab" data-c="'+c.id+'" aria-selected="'+(c.id===scat)+'">'+TUB+'<b>'+esc(c.t)+'</b><small>'+esc(c.d)+' · '+n+' productos</small></button>'}).join('');
 }
-drawSup();
-$('#bchips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;bcur=b.getAttribute('data-b');drawSup()});
+function drawList(){
+  var c=CATS.filter(function(x){return x.id===scat})[0],L=listOf();
+  $('#plTitle').textContent=c.t;$('#plCount').textContent=L.length+' productos';
+  $('#plist').innerHTML=L.map(function(p,i){
+    var price=p.p!=null?'<b>'+mxn(p.p)+'</b>'+(p.lp&&p.lp>p.p?'<s>'+mxn(p.lp)+'</s>':''):'<em>Precio en México por confirmar</em><small>Ref. oficial EE. UU.: US$ '+p.usd.toFixed(2)+'</small>';
+    var src=p.p!=null?'Fuente: <a href="'+esc(p.u)+'" target="_blank" rel="noopener">GNC México</a>':'Fuente: <a href="'+esc(p.u)+'" target="_blank" rel="noopener">tienda oficial</a>';
+    return '<button type="button" class="pitem" role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span class="br">'+esc(p.b)+'</span><span class="nm">'+esc(p.n)+'</span><span class="sz">'+(p.z?esc(p.z):'Presentación por confirmar')+'</span><span class="pp">'+price+'</span><span class="src">'+src+'</span></button>'}).join('');
+}
+function pick(){var p=listOf()[sel],c=CATS.filter(function(x){return x.id===scat})[0];if(window.supShow)window.supShow(p,c)}
+$('#scats').addEventListener('click',function(e){var b=e.target.closest('.scat');if(!b)return;scat=b.getAttribute('data-c');sel=0;drawCats();drawList();pick()});
+$('#plist').addEventListener('click',function(e){if(e.target.closest('a'))return;var b=e.target.closest('.pitem');if(!b)return;sel=+b.getAttribute('data-i');drawList();pick()});
+drawCats();drawList();
 var sci=0;
 function drawSci(){
   $('#sciTabs').innerHTML=SCI.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i===sci)+'" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+esc(s.n)+'</button>'}).join('');
@@ -743,4 +797,81 @@ var gl3d=(function(){
   }catch(err){return false}
 })();
 if(!gl3d){(function loop(){ui(tourP());requestAnimationFrame(loop)})()}
+
+/* ---------- producto en 3D ---------- */
+(function(){
+  var canvas=$('#supCanvas'),stage=$('#supStage');
+  try{
+    if(!window.THREE)throw new Error('three');
+    var T=THREE,r=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+    r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setClearColor(0,0);
+    var sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,50);cam.position.set(0,.5,9);cam.lookAt(0,.1,0);
+    sc.add(new T.AmbientLight(0x6b5340,1.0));
+    var k=new T.DirectionalLight(0xfff0dc,1.15);k.position.set(3,4,6);sc.add(k);
+    var rim=new T.PointLight(0xff5a1f,2.4,20);rim.position.set(-4,1,-3);sc.add(rim);
+    var gold=new T.PointLight(0xf0b552,1.5,20);gold.position.set(4,-1,3);sc.add(gold);
+    var gc=document.createElement('canvas');gc.width=gc.height=256;var g=gc.getContext('2d');
+    var gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,110,40,.7)');gr.addColorStop(1,'rgba(255,90,31,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+    var glow=new T.Mesh(new T.PlaneGeometry(5,5),new T.MeshBasicMaterial({map:new T.CanvasTexture(gc),transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
+    glow.rotation.x=-Math.PI/2;glow.position.y=-1.25;sc.add(glow);
+    var holder=new T.Group();sc.add(holder);
+    var cur=null,curP=null,curC=null,born=0,spin=0,vel=0,drag=false,lx=0,t=0,vis=true;
+    function label(p,c,R,H){
+      var W=2048,HH=Math.max(256,Math.round(W*H/(2*Math.PI*R)));
+      var cv=document.createElement('canvas');cv.width=W;cv.height=HH;var x=cv.getContext('2d');
+      var col=BCOL[p.b]||'#c8862a',lg=x.createLinearGradient(0,0,0,HH);lg.addColorStop(0,'#1b1511');lg.addColorStop(1,'#0b0908');x.fillStyle=lg;x.fillRect(0,0,W,HH);
+      x.fillStyle=col;x.fillRect(0,HH*.06,W,HH*.035);x.fillRect(0,HH*.9,W,HH*.035);
+      for(var q=0;q<2;q++){
+        var cx=q*W/2+W/4,mw=W/2.7;
+        x.textAlign='center';x.fillStyle=col;x.font='800 '+Math.round(HH*.075)+'px "Big Shoulders Display",Impact,sans-serif';
+        x.fillText(p.b.toUpperCase(),cx,HH*.22,mw);
+        x.fillStyle='#efe6d6';var fs=Math.round(HH*.17);x.font='900 '+fs+'px "Big Shoulders Display",Impact,sans-serif';
+        var words=p.n.toUpperCase().split(' '),lines=[],ln='';
+        words.forEach(function(w){var tt=ln?ln+' '+w:w;if(x.measureText(tt).width>mw&&ln){lines.push(ln);ln=w}else ln=tt});lines.push(ln);
+        lines=lines.slice(0,3);var y0=HH*.5-(lines.length-1)*fs*.5;
+        lines.forEach(function(l,i){x.fillText(l,cx,y0+i*fs*.95,mw)});
+        x.fillStyle='#c8862a';x.font='700 '+Math.round(HH*.06)+'px "Barlow Condensed",Arial Narrow,sans-serif';
+        x.fillText((c.lbl+(p.z?'  ·  '+p.z.toUpperCase():'')),cx,HH*.82,mw);
+      }
+      var tx=new T.CanvasTexture(cv);tx.anisotropy=8;return tx;
+    }
+    function build(p,c){
+      var R=c.sh.r,H=c.sh.h;if(p.sh==='mass'){R=1.25;H=2.0}
+      var col=new T.Color(BCOL[p.b]||'#c8862a'),grp=new T.Group();
+      var side=new T.MeshPhongMaterial({map:label(p,c,R,H),shininess:70,specular:0x888888});
+      var cap=new T.MeshPhongMaterial({color:0x14100d,shininess:60,specular:0x555555});
+      var body=new T.Mesh(new T.CylinderGeometry(R,R*.97,H,72,1),[side,cap,cap]);grp.add(body);
+      var lh=H*.2,lid=new T.Mesh(new T.CylinderGeometry(R*1.04,R*1.04,lh,72),new T.MeshPhongMaterial({color:0x0c0a08,shininess:90,specular:0x888888}));lid.position.y=H/2+lh/2-.01;grp.add(lid);
+      var ring=new T.Mesh(new T.TorusGeometry(R*1.04,.035,10,72),new T.MeshPhongMaterial({color:col,emissive:col,emissiveIntensity:.35}));ring.rotation.x=Math.PI/2;ring.position.y=H/2+.02;grp.add(ring);
+      var top=new T.Mesh(new T.CylinderGeometry(R*.86,R*.9,.04,72),new T.MeshPhongMaterial({color:0x1d1712,shininess:80}));top.position.y=H/2+lh+.01;grp.add(top);
+      grp.position.y=-H/2+.15;grp.userData.H=H;return grp;
+    }
+    window.supShow=function(p,c){
+      if(cur)holder.remove(cur);
+      curP=p;curC=c;cur=build(p,c);holder.add(cur);born=t;vel=0;
+      if(document.fonts&&document.fonts.load){document.fonts.load('800 40px "Big Shoulders Display"').then(function(){if(curP===p){holder.remove(cur);cur=build(p,c);holder.add(cur)}}).catch(function(){})}
+    };
+    function size(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    if(window.ResizeObserver)new ResizeObserver(size).observe(stage);else window.addEventListener('resize',size);size();
+    canvas.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;vel=0;canvas.setPointerCapture(e.pointerId)});
+    canvas.addEventListener('pointermove',function(e){if(!drag)return;var d=(e.clientX-lx)*.012;lx=e.clientX;spin+=d;vel=d});
+    function up(){drag=false}canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+    new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(stage);
+    var t0=performance.now();
+    function frame(now){
+      requestAnimationFrame(frame);
+      if(document.hidden||!vis)return;
+      var dt=Math.min((now-t0)/1000,.05);t0=now;t+=dt;
+      if(!drag){if(!reduce)spin+=dt*.7;spin+=vel;vel*=.94}
+      var a=Math.min(1,(t-born)/.6),e=1-Math.pow(1-a,3),bo=1+.12*Math.sin(a*Math.PI);
+      holder.scale.setScalar(Math.max(.01,e*bo));
+      holder.rotation.y=spin+(1-e)*-1.6;holder.rotation.x=.12;
+      holder.position.y=reduce?0:Math.sin(t*1.2)*.07;
+      glow.material.opacity=.8+(reduce?0:Math.sin(t*1.7)*.15);
+      r.render(sc,cam);
+    }
+    requestAnimationFrame(frame);
+    pick();
+  }catch(err){stage.classList.add('nogl')}
+})();
 </script>
