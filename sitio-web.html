@@ -169,6 +169,23 @@ textarea.input{min-height:110px;padding:12px 16px;resize:vertical}
 .pcard .go{font:700 .8rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);margin-top:4px}
 .empty{padding:40px;border:1px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--ash)}
 .note{font-size:.88rem;color:var(--ash);max-width:80ch;margin-top:20px}
+.pcard.sup{cursor:default}
+.pcard.sup:hover{transform:none}
+.pcard.sup .pr{display:grid;gap:4px;padding-top:10px;margin-top:4px;border-top:1px solid var(--glass-line)}
+.pcard.sup .pr small{font:600 .72rem/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.pcard.sup .pr b{font:700 1.5rem/1 var(--f-label);font-variant-numeric:tabular-nums}
+.pcard.sup .pr s{color:var(--ash);font:500 .9rem/1 var(--f-label)}
+.pcard.sup .mine{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;color:var(--ash);font:600 .85rem/1.1 var(--f-label);letter-spacing:.06em}
+.pcard.sup .btn{margin-top:4px}
+.metodo>summary{list-style:none;cursor:pointer;display:inline-flex;margin-top:4px}
+.metodo>summary::-webkit-details-marker{display:none}
+.metodo[open]>summary{margin-bottom:18px}
+.metodo>summary .less{display:none}.metodo[open]>summary .more{display:none}.metodo[open]>summary .less{display:inline}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.mini div{padding:14px 16px;border-radius:14px;display:grid;gap:4px}
+.mini b{font:800 1.1rem/1 var(--f-display);text-transform:uppercase;color:var(--gold-hi)}
+.mini span{color:#d9cdb9;font-size:.88rem}
+@media (max-width:960px){.mini{grid-template-columns:1fr 1fr}}
 /* diálogo */
 dialog.qv{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid rgba(240,181,82,.35);border-radius:22px;color:var(--bone);background:radial-gradient(60% 40% at 80% 0%,rgba(200,134,42,.22),transparent 70%),#0f0b09;overflow:auto}
 dialog.qv::backdrop{background:rgba(5,3,2,.75);backdrop-filter:blur(6px)}
@@ -263,14 +280,14 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Inferno Supplements, inicio"><img src="data:image/webp;base64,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" alt="" width="30" height="52"><span><b>Inferno</b><small>Supplements</small></span></a>
     <nav class="nav" aria-label="Principal">
-      <a href="#familias">Familias</a><a href="#evidencia">Evidencia</a><a href="#catalogo">Fichas</a><a href="#comparador">Comparador</a><a href="#metodo">Método</a><a href="#directorio">Profesionales</a><a href="#contacto" class="cta">Contacto</a>
+      <a href="#familias">Familias</a><a href="#evidencia">Evidencia</a><a href="#catalogo">Fichas</a><a href="#suplementos">Suplementos</a><a href="#comparador">Comparador</a><a href="#metodo">Método</a><a href="#directorio">Profesionales</a><a href="#contacto" class="cta">Contacto</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   </div>
 </header>
 <div class="mnav" id="mnav" hidden>
   <button class="menu-btn x" id="menuClose" aria-label="Cerrar menú" style="display:grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <a href="#familias">Familias</a><a href="#evidencia">Evidencia</a><a href="#catalogo">Fichas</a><a href="#comparador">Comparador</a><a href="#metodo">Método</a><a href="#directorio">Profesionales</a><a href="#contacto">Contacto</a>
+  <a href="#familias">Familias</a><a href="#evidencia">Evidencia</a><a href="#catalogo">Fichas</a><a href="#suplementos">Suplementos</a><a href="#comparador">Comparador</a><a href="#metodo">Método</a><a href="#directorio">Profesionales</a><a href="#contacto">Contacto</a>
 </div>
 
 <!-- ===== INTRO 3D ===== -->
@@ -284,7 +301,7 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
     <div class="chap center on" data-c="0"><div class="wrap">
       <span class="eyebrow">Plataforma científica · Péptidos · SARMs · Anabólicos</span>
       <h1 class="sr">Inferno Supplements</h1>
-      <p>Ciencia sin humo. Aquí se explica, no se vende.</p>
+      <p>Ciencia sin humo. Los fármacos aquí se explican, no se venden.</p>
     </div></div>
     <div class="chap" data-c="1"><div class="wrap">
       <span class="eyebrow">Capítulo II · La corona</span>
@@ -294,8 +311,8 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
     <div class="chap" data-c="2"><div class="wrap">
       <span class="eyebrow">Capítulo III · La calavera</span>
       <h2>Lo que <span class="gothic">no</span> publicamos</h2>
-      <p>Sin dosis, sin ciclos, sin protocolos y sin enlaces de compra. La información es educativa y no sustituye a un profesional de la salud.</p>
-      <div class="tags"><span>Sin dosis</span><span>Sin ciclos</span><span>Sin ventas</span></div>
+      <p>Sin dosis, sin ciclos, sin protocolos y sin enlaces de compra de fármacos. La información es educativa y no sustituye a un profesional de la salud.</p>
+      <div class="tags"><span>Sin dosis</span><span>Sin ciclos</span><span>Sin fármacos en venta</span></div>
     </div></div>
     <div class="chap" data-c="3"><div class="wrap">
       <span class="eyebrow">Capítulo IV · El nombre</span>
@@ -371,6 +388,19 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
   </div>
 </section>
 
+<!-- SUPLEMENTOS -->
+<section class="sec" id="suplementos">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Suplementos deportivos · Sección comercial</span><h2>Marcas <span class="gothic">grandes</span></h2><p class="lead">Los más vendidos de marcas reconocidas. Esta es la única parte comercial del sitio, está separada de las fichas y no incluye fármacos ni anabólicos.</p></div>
+    <div class="bar">
+      <div class="chips" id="bchips" role="group" aria-label="Filtrar por marca"></div>
+      <span class="count" id="bcount" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="sgrid"></div>
+    <p class="note">Precios de referencia tomados de la tienda oficial de cada marca el 29 de noviembre de 2026, en la moneda de esa tienda (EUR para Optimum Nutrition, USD para MuscleTech y Evogen). No son precios en México. Muestran el precio de la presentación más económica o, en Evogen, el precio de lista con la oferta del momento. Cada tarjeta tiene un espacio para tus precios en MXN.</p>
+  </div>
+</section>
+
 <!-- COMPARADOR -->
 <section class="sec" id="comparador">
   <div class="wrap">
@@ -391,9 +421,18 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
 <!-- MÉTODO -->
 <section class="sec" id="metodo">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Método y salud</span><h2>Cómo <span class="gothic">trabajamos</span></h2><p class="lead">Las reglas editoriales del sitio. Son públicas porque la confianza se construye mostrando el proceso.</p></div>
-    <div class="sci-tabs" id="sciTabs" role="tablist" aria-label="Reglas editoriales"></div>
-    <div id="sciPane" role="tabpanel"></div>
+    <div class="sec-head"><span class="eyebrow">Método y salud</span><h2>Cómo <span class="gothic">trabajamos</span></h2><p class="lead">Las reglas editoriales son públicas porque la confianza se construye mostrando el proceso.</p></div>
+    <div class="mini">
+      <div class="glassb"><b>Fuentes</b><span>Cada afirmación con su cita.</span></div>
+      <div class="glassb"><b>Límites</b><span>Sin dosis, ciclos ni protocolos.</span></div>
+      <div class="glassb"><b>Revisión</b><span>Autor, revisor y fecha.</span></div>
+      <div class="glassb"><b>Salud</b><span>Riesgos y consulta profesional.</span></div>
+    </div>
+    <details class="metodo" id="metodoDet">
+      <summary class="btn btn-ghost"><span class="more">Ver el método completo</span><span class="less">Ocultar el método</span></summary>
+      <div class="sci-tabs" id="sciTabs" role="tablist" aria-label="Reglas editoriales"></div>
+      <div id="sciPane" role="tabpanel"></div>
+    </details>
   </div>
 </section>
 
@@ -447,12 +486,12 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
       <div style="display:grid;gap:16px">
         <span class="eyebrow">Colabora</span>
         <h2>¿Eres revisor o <span class="gothic">investigador</span>?</h2>
-        <p class="lead">Buscamos farmacólogos, médicos y químicos que revisen fichas. También recibimos correcciones con fuente. No atendemos consultas comerciales ni de venta.</p>
+        <p class="lead">Buscamos farmacólogos, médicos y químicos que revisen fichas. También recibimos correcciones con fuente. No atendemos consultas sobre la compra de fármacos o anabólicos.</p>
       </div>
       <div class="cl-list">
         <div><small>Correo editorial</small><b>Por definir</b></div>
         <div><small>Correcciones</small><b>Se aceptan con cita a la fuente</b></div>
-        <div><small>Consultas de venta</small><b>No se atienden</b></div>
+        <div><small>Consultas sobre fármacos</small><b>No se atienden</b></div>
       </div>
     </div>
   </div>
@@ -463,7 +502,7 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Avisos</span><h2>Información <span class="gothic">legal</span></h2></div>
     <div class="faq">
-      <details><summary>Aviso legal (borrador)</summary><p>El contenido de este sitio es informativo y educativo. No constituye consejo médico, diagnóstico ni tratamiento, y no sustituye la consulta con un profesional de la salud. Este sitio no vende ni promueve la venta de sustancias. Este texto es un borrador y requiere revisión legal antes de publicarse.</p></details>
+      <details><summary>Aviso legal (borrador)</summary><p>El contenido de este sitio es informativo y educativo. No constituye consejo médico, diagnóstico ni tratamiento, y no sustituye la consulta con un profesional de la salud. Este sitio no vende ni promueve la venta de fármacos, péptidos, SARMs ni anabólicos; su única sección comercial es la de suplementos deportivos. Este texto es un borrador y requiere revisión legal antes de publicarse.</p></details>
       <details><summary>Aviso de privacidad (borrador)</summary><p>Solo se recopilan los datos indispensables en los formularios. No se solicitan datos de salud. Este texto es un borrador y debe ajustarse a la ley de protección de datos vigente con asesoría legal.</p></details>
       <details><summary>Mayoría de edad</summary><p>El sitio está dirigido a personas de 18 años o más.</p></details>
     </div>
@@ -478,7 +517,7 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
       <div><h4>Contenido</h4><ul><li><a href="#familias">Familias</a></li><li><a href="#evidencia">Evidencia</a></li><li><a href="#catalogo">Fichas</a></li><li><a href="#comparador">Comparador</a></li></ul></div>
       <div><h4>Sitio</h4><ul><li><a href="#metodo">Método</a></li><li><a href="#directorio">Profesionales</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#legal">Avisos legales</a></li></ul></div>
     </div>
-    <p class="legal">Contenido informativo y educativo para mayores de 18 años. No sustituye la consulta con un profesional de la salud. Este sitio no vende ni intermedia la venta de ninguna sustancia. La situación regulatoria de cada compuesto está pendiente de verificación con fuentes oficiales.</p>
+    <p class="legal">Contenido informativo y educativo para mayores de 18 años. No sustituye la consulta con un profesional de la salud. Este sitio no vende ni intermedia la venta de fármacos, péptidos, SARMs ni anabólicos. La situación regulatoria de cada compuesto está pendiente de verificación con fuentes oficiales.</p>
   </div>
 </footer>
 
@@ -492,7 +531,7 @@ var LOGO='data:image/webp;base64,UklGRhwAAgBXRUJQVlA4WAoAAAAQAAAAuwEA/wIAQUxQSK/
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- datos ---------- */
-var NOTICES=['Contenido informativo, no oferta comercial','Sin dosis, ciclos ni protocolos','Fuentes primarias citadas','Revisión experta en cada ficha','Solo mayores de 18 años','No vendemos sustancias'];
+var NOTICES=['Contenido informativo, no oferta comercial','Sin dosis, ciclos ni protocolos','Fuentes primarias citadas','Revisión experta en cada ficha','Solo mayores de 18 años','Sin fármacos ni anabólicos en venta'];
 $('#promo').innerHTML=NOTICES.concat(NOTICES).map(function(t){return '<span>'+t+'</span>'}).join('');
 
 var ICONS={
@@ -538,7 +577,7 @@ var SCI=[
  {n:'Salud',w:'Salud',h:'Riesgos y responsabilidad',p:'Estos compuestos pueden tener efectos adversos importantes. El sitio informa, no recomienda su uso.',a:[['Riesgos en cada ficha','Efectos adversos documentados, con su nivel de evidencia.'],['Antidopaje','Se indica la situación en las listas de sustancias prohibidas en el deporte.'],['Consulta profesional','Ante cualquier duda de salud, acude con un profesional.']]}
 ];
 var FAQ=[
- ['¿Aquí se venden estos compuestos?','No. El sitio es informativo. No vende, no intermedia ventas y no enlaza a tiendas.'],
+ ['¿Aquí se venden estos compuestos?','No. Las fichas son informativas y el sitio no vende ni intermedia fármacos, péptidos, SARMs ni anabólicos. La única sección comercial es la de suplementos deportivos de marcas reconocidas.'],
  ['¿Por qué no hay dosis?','Porque publicar dosificación de sustancias no aprobadas o de uso médico supervisado puede causar daño. Si necesitas orientación, consulta con un profesional.'],
  ['¿Todo lo que aparece es legal?','No lo sabemos todavía y no lo damos por hecho. La situación regulatoria de cada compuesto está por verificar con fuentes oficiales.'],
  ['¿Quién escribe las fichas?','Autores identificados y revisores con credenciales. Las fichas actuales son plantillas en revisión.'],
@@ -594,6 +633,21 @@ qv.addEventListener('click',function(e){if(e.target===qv)closeQv()});
 $('#grid').addEventListener('click',function(e){var b=e.target.closest('.pcard');if(b)openFicha(+b.getAttribute('data-i'))});
 
 /* método */
+var PR=[{"b": "Optimum Nutrition", "n": "Gold Standard 100% Whey", "c": "Proteína de suero", "p": 28.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu"}, {"b": "Optimum Nutrition", "n": "Micronised Creatine Powder", "c": "Creatina", "p": 14.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/micronised-creatine-powder"}, {"b": "Optimum Nutrition", "n": "Serious Mass", "c": "Ganador de peso", "p": 30.0, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/serious-mass-weight-gainer-protein-powder-eu"}, {"b": "Optimum Nutrition", "n": "Platinum Hydrowhey", "c": "Proteína hidrolizada", "p": 99.0, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/platinum-hydrowhey-hydrolysed-whey-protein-powder-eu"}, {"b": "Optimum Nutrition", "n": "Gold Standard Pre-Workout", "c": "Pre-entreno", "p": 29.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/gold-standard-pre-workout-powder-eu"}, {"b": "Optimum Nutrition", "n": "Gold Standard 100% Isolate", "c": "Proteína aislada", "p": 29.99, "cur": "EUR", "lp": null, "u": "https://www.optimumnutrition.com/products/gold-standard-100-isolate-whey-protein-powder-eu"}, {"b": "MuscleTech", "n": "Platinum 100% Creatine", "c": "Creatina", "p": 22.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/platinum-100-creatine"}, {"b": "MuscleTech", "n": "Cell-Tech", "c": "Creatina", "p": 29.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/cell-tech"}, {"b": "MuscleTech", "n": "Nitro-Tech", "c": "Proteína de suero", "p": 26.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/nitro-tech"}, {"b": "MuscleTech", "n": "Clear Muscle", "c": "HMB", "p": 24.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/clear-muscle"}, {"b": "MuscleTech", "n": "EuphoriQ Pre-Workout", "c": "Pre-entreno", "p": 29.99, "cur": "USD", "lp": null, "u": "https://www.muscletech.com/products/euphoriq"}, {"b": "Evogen", "n": "Isoject Whey Protein Isolate Powder", "c": "Proteína aislada", "p": 55.21, "cur": "USD", "lp": 64.95, "u": "https://www.evogennutrition.com/products/isoject"}, {"b": "Evogen", "n": "EVP Xtreme N.O. High-Stim Pre-Workout", "c": "Pre-entreno", "p": 37.46, "cur": "USD", "lp": 49.95, "u": "https://www.evogennutrition.com/products/evp-extreme-no"}, {"b": "Evogen", "n": "Amino K.E.M. EAA", "c": "Aminoácidos", "p": 33.71, "cur": "USD", "lp": 44.95, "u": "https://www.evogennutrition.com/products/amino-kem"}, {"b": "Evogen", "n": "EVP-3D Non-Stim Pre-Workout", "c": "Pre-entreno", "p": 32.47, "cur": "USD", "lp": 49.95, "u": "https://www.evogennutrition.com/products/evp-3d"}, {"b": "Evogen", "n": "Creatine Monohydrate", "c": "Creatina", "p": 11.19, "cur": "USD", "lp": 15.99, "u": "https://www.evogennutrition.com/products/creatine-monohydrate"}];
+var SYM={EUR:'€',USD:'US$'};
+function money(v,c){return SYM[c]+' '+v.toFixed(2)}
+var bcur='Todas',BR=['Todas'].concat(PR.map(function(p){return p.b}).filter(function(v,i,a){return a.indexOf(v)===i}));
+function drawSup(){
+  $('#bchips').innerHTML=BR.map(function(b){return '<button type="button" class="chip" aria-pressed="'+(b===bcur)+'" data-b="'+esc(b)+'">'+esc(b)+'</button>'}).join('');
+  var L=PR.filter(function(p){return bcur==='Todas'||p.b===bcur});
+  $('#bcount').textContent=L.length+' productos';
+  $('#sgrid').innerHTML=L.map(function(p){
+    var main=p.lp||p.p,promo=p.lp&&p.lp>p.p?'<s>Oferta del sitio oficial: '+money(p.p,p.cur)+'</s>':'';
+    return '<article class="pcard sup"><span class="cl">'+esc(p.b)+'</span><h3>'+esc(p.n)+'</h3><span class="pills"><span class="pill warn">'+esc(p.c)+'</span></span><div class="pr"><small>Precio oficial '+(p.lp?'de lista':'desde')+'</small><b>'+money(main,p.cur)+'</b>'+promo+'</div><div class="mine">Tu precio (MXN): por definir</div><a class="btn btn-sm btn-ghost" href="'+esc(p.u)+'" target="_blank" rel="noopener">Ver en sitio oficial</a></article>';
+  }).join('');
+}
+drawSup();
+$('#bchips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;bcur=b.getAttribute('data-b');drawSup()});
 var sci=0;
 function drawSci(){
   $('#sciTabs').innerHTML=SCI.map(function(s,i){return '<button type="button" role="tab" aria-selected="'+(i===sci)+'" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+esc(s.n)+'</button>'}).join('');
