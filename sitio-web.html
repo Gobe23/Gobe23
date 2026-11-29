@@ -303,18 +303,18 @@ footer{padding-block:60px 40px;border-top:1px solid var(--line);margin-top:60px}
       <h1 class="sr">Inferno Supplements</h1>
       <p>Ciencia sin humo. Los fármacos aquí se explican, no se venden.</p>
     </div></div>
-    <div class="chap" data-c="1"><div class="wrap">
+    <div class="chap center" data-c="1"><div class="wrap">
       <span class="eyebrow">Capítulo II · La corona</span>
       <h2>Cada dato, con su <span class="gothic">fuente</span></h2>
       <p>Distinguimos entre ensayos en humanos, estudios en animales, estudios celulares e hipótesis. Nada se presenta como hecho sin respaldo.</p>
     </div></div>
-    <div class="chap" data-c="2"><div class="wrap">
+    <div class="chap center" data-c="2"><div class="wrap">
       <span class="eyebrow">Capítulo III · La calavera</span>
       <h2>Lo que <span class="gothic">no</span> publicamos</h2>
       <p>Sin dosis, sin ciclos, sin protocolos y sin enlaces de compra de fármacos. La información es educativa y no sustituye a un profesional de la salud.</p>
       <div class="tags"><span>Sin dosis</span><span>Sin ciclos</span><span>Sin fármacos en venta</span></div>
     </div></div>
-    <div class="chap" data-c="3"><div class="wrap">
+    <div class="chap center" data-c="3"><div class="wrap">
       <span class="eyebrow">Capítulo IV · El nombre</span>
       <h2>Fichas, <span class="gothic">glosario</span> y profesionales</h2>
       <p>Nueve secciones por compuesto, revisión experta y un directorio donde solo entran profesionales verificables.</p>
@@ -711,10 +711,10 @@ var gl3d=(function(){
     var eg=new T.BufferGeometry();eg.setAttribute('position',new T.BufferAttribute(ep,3));
     scene.add(new T.Points(eg,new T.PointsMaterial({color:0xff7a3a,size:.1,transparent:true,opacity:.9,blending:T.AdditiveBlending,depthWrite:false})));
     /* recorrido: corona, calavera y nombre */
-    var KF=[{p:[0,.6,16.5],l:[0,-1.3,0],x:0},{p:[-3,4.6,8.5],l:[0,4,0],x:1},{p:[3.6,1.6,9],l:[0,1,0],x:1},{p:[-2.6,-3,8.5],l:[0,-3.6,0],x:1},{p:[0,.6,18],l:[0,-1.3,0],x:0}];
+    var KF=[{p:[0,.6,16.5],l:[0,-1.3,0],x:0},{p:[-3,4.6,8.5],l:[0,2.6,0],x:0},{p:[3.6,1.6,9],l:[0,-.4,0],x:0},{p:[-2.6,-3,8.5],l:[0,-4.8,0],x:0},{p:[0,.6,18],l:[0,-1.3,0],x:0}];
     var cp=new T.Vector3(),cl=new T.Vector3(),mouse={x:0,y:0},cm={x:0,y:0},cur=0,side=0,t=0;
     function sm(v){return v*v*(3-2*v)}
-    function size(){var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();side=w>960?3.7:0}
+    function size(){var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();side=0}
     size();window.addEventListener('resize',size);
     if(fine&&!reduce)window.addEventListener('pointermove',function(e){mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5},{passive:true});
     var t0=performance.now(),vis=true;
